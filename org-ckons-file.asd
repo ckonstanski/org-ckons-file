@@ -1,10 +1,10 @@
 ;;; -*- Mode: Lisp; Syntax: ANSI-Common-Lisp; Base: 10 -*-
 (declaim (optimize (speed 0) (safety 3) (debug 3)))
 
-(in-package #:cl)
+(in-package :cl)
 
-(defpackage #:org-ckons-file-system (:use #:cl #:asdf))
-(in-package #:org-ckons-file-system)
+(defpackage :org-ckons-file-system (:use :cl :asdf))
+(in-package :org-ckons-file-system)
 
 (defmacro do-defsystem (&key name version maintainer author description long-description depends-on components)
   `(defsystem ,name
@@ -18,7 +18,7 @@
        :components ,components))
 
 (defparameter *quicklisp-packages* '())
-(defparameter *asdf-packages* '(org-ckons-core))
+(defparameter *asdf-packages* '(org-ckons-core org-ckons-condition))
 (defparameter *all-packages* (append *quicklisp-packages* *asdf-packages*))
 
 (loop for pkg in *quicklisp-packages* do
