@@ -17,7 +17,7 @@
        :depends-on ,(eval depends-on)
        :components ,components))
 
-(defparameter *quicklisp-packages* '())
+(defparameter *quicklisp-packages* '(cl-base64))
 (defparameter *asdf-packages* '(org-ckons-core org-ckons-condition))
 (defparameter *all-packages* (append *quicklisp-packages* *asdf-packages*))
 
